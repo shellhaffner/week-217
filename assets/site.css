@@ -284,9 +284,12 @@ main {
 
 .gallery-list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 5.25rem;
     gap: 0.55rem;
-    max-height: 68vh;
+    max-height: 28.75rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.1rem 0.15rem 0.2rem;
 }
 
@@ -579,7 +582,6 @@ main {
 
     .gallery-list {
         max-height: 24rem;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .gallery-card {
@@ -621,10 +623,6 @@ main {
         justify-content: space-between;
         width: 100%;
         text-align: left;
-    }
-
-    .gallery-list {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     .detail-heading {

@@ -10,6 +10,8 @@
     const noResults = document.getElementById('no-results');
     const loadStatus = document.getElementById('load-status');
     const detailEmpty = document.getElementById('detail-empty');
+    const detailEmptyTitle = document.getElementById('detail-empty-title');
+    const detailEmptyMessage = document.getElementById('detail-empty-message');
     const detailContent = document.getElementById('detail-content');
     const detailAnnouncement = document.getElementById('detail-announcement');
     const detailCallsign = document.getElementById('detail-callsign');
@@ -94,6 +96,11 @@
         detailContent.hidden = true;
         detailEmpty.hidden = false;
         detailAnnouncement.textContent = '';
+        const noIncidents = reports.length === 0;
+        detailEmptyTitle.textContent = noIncidents ? 'No incidents' : 'Report details';
+        detailEmptyMessage.textContent = noIncidents
+            ? 'There are no incident descriptions to display.'
+            : 'Select a callsign to view its simulated report.';
     }
 
     function renderDetail(report) {
@@ -190,10 +197,12 @@
             galleryList.append(card);
         });
 
-        resultsCount.textContent = `${visibleReports.length} of ${reports.length} reports`;
+        resultsCount.textContent = reports.length === 0
+            ? '0 reports'
+            : `${visibleReports.length} of ${reports.length} reports`;
         noResults.hidden = visibleReports.length > 0;
         noResults.textContent = reports.length === 0
-            ? 'No simulated assessment reports are loaded.'
+            ? 'No incidents are currently reported.'
             : 'No reports match that callsign.';
     }
 
@@ -203,14 +212,18 @@
         loadStatus.textContent = 'Assessment data is missing or invalid. Reports are not displayed.';
         noResults.hidden = false;
         noResults.textContent = 'The report gallery is unavailable until valid data is loaded.';
+        detailEmptyTitle.textContent = 'Reports unavailable';
+        detailEmptyMessage.textContent = 'Incident details cannot be displayed until valid data is loaded.';
         return;
     }
 
-    reports = data.reports;
+    reports = [...data.reports].sort((left, right) =>
+        left.callsign.localeCompare(right.callsign, undefined, { sensitivity: 'base', numeric: true })
+    );
     reportCount.textContent = String(reports.length);
     loadStatus.textContent = reports.length > 0
         ? 'Simulated reports are shown below.'
-        : 'No simulated reports are currently loaded.';
+        : 'No incidents are currently reported.';
 
     searchInput.addEventListener('input', () => {
         clearSearch.hidden = searchInput.value.length === 0;
