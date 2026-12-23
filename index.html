@@ -1,802 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fictional Liberty County winter-storm damage assessments for a radio exercise.">
+    <meta name="theme-color" content="#10283a">
+    <title>EXERCISE | Liberty County Damage Assessment</title>
+    <link rel="stylesheet" href="./assets/site.css">
+    <script src="./assets/data.js" defer></script>
+    <script src="./assets/app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="author" content="Andrew Watson">
-        <title>CARES Winlink Net Week 168 checkins</title>
-
-        <style>
-            body {
-                /* font-family: Roboto, Helvetica, Arial, sans-serif; */
-                font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-                font-size: 1rem;
-                font-weight:400;
-                color: #1a1a1a;
-                background-image: none;
-                background: #e8e8e8;
-
-                /* auto margins centre this container within its parent */
-
-                /* border: thin solid red; */
-                margin-left: auto;
-                margin-right: auto;
-                width: 85%;
-                margin-top: 20px;
-                margin-bottom: 40px;
-                padding-left: 40px;
-                padding-right: 40px;
-                padding-bottom: 40px;
-            }
-            div#n1acw_container {
-                overflow: auto;
-                border: thin solid red;
-            }
-
-            h1, h2 {
-                color: rgb(60, 60, 60);
-                font-weight: bold;
-            }
-
-            h1 {
-                font-size: 1.5rem;
-            }
-
-            h2 {
-                font-size: 1.2rem;
-                margin-top: 20px;
-                margin-bottom: 5px;
-            }
-
-            textarea {
-                font-size: 90%;
-                font-family: 'Courier New', Courier, monospace;
-            }
-
-            div.auxc-checkin {
-                background-color: #F0F0F0;
-                border: thin solid darkgrey;
-                border-radius: 10px;
-                padding-left: 5%;
-                padding-right: 5%;
-                /* padding-bottom: 40px; */
-                margin-top: 20px;
-                overflow: hidden;
-            }
-
-            div.exercise-requirements {
-                /* background-color: lightgrey; */
-                border: thin solid darkgrey;
-                border-radius: 10px;
-                padding-right: 5%;
-                margin-top: 20px;
-                font-size: 1rem;
-            }
-            
-            div.exercise-requirements li {
-                font-size: 1rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .checkin-sentence {
-                font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-                /* font-family: Roboto, Helvetica, Arial, sans-serif; */
-                /* font-family: Courier New, monospace; */
-                color: darkgreen;
-                font-size: 18px;
-                font-weight: bold;
-                text-align: left;
-                text-transform: uppercase;
-            }
-            .under-review {
-                font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-                /* font-family: Roboto, Helvetica, Arial, sans-serif; */
-                /* font-family: Courier New, monospace; */
-                color: darkred;
-                font-size: 0.6rem;
-                font-weight: bold;
-                text-align: left;
-                text-transform: uppercase;
-            }
-
-            .utility_thumbnail, .submitted_image {
-                border-style:none;
-                float:none;
-                padding-left: 50px;
-                /* padding-right: 20px; */
-                padding-top: 0px;
-                padding-bottom: 20px; 
-            }
-            .utility_thumbnail_right, .submitted_image_right {
-                border-style:none;
-                float:right;
-                padding-left: 20px;
-                padding-right: 0px;
-                padding-top: 0px;
-                padding-bottom: 20px; 
-            }
-
-            .utility_thumbnail_left, .submitted_image_left {
-                border-style:none;
-                float:left;
-                padding-left: 0px;
-                padding-right: 20px;
-                padding-top: 0px;
-                padding-bottom: 20px; 
-            }            
-            .utility_thumbnail:hover,
-            .utility_thumbnail_right:hover,
-            .utility_thumbnail_left:hover {
-                transform: scale(1.05);
-            }
-
-            #jump-to-AUXC-block {
-                display: flex;
-                align-items: center; 
-            }
-
-            #AUXC-jump-paragraph {
-                display: inline-block;
-                margin-right: 20px;
-            }
-
-            #AUXC-select-list {
-                display: inline-block;
-            }
-        </style>
-
-        <script>
-            function jumpToAUXC() {
-                const selectElement = document.getElementById("AUXC-select-list");
-                const selectedValue = selectElement.value;
-
-                if(selectedValue) { // Only jump if a valid option is selected
-                    window.location.hash = selectedValue;
-                }
-            }
-        </script>
-    </head>
-
-    <body>
-        <h1>CARES Winlink Net: Week 168 Exercise</h1>
-
-        <p>Your teammates' exercise material is below. You should see their
-        bridge photograph and their response. Each AUXC who submitted an image
-        should have at least one included. 
-        
-        <p>If you hover over an image and it resizes slightly, this indicates
-        that this is not the submitted size. You can click to see the original,
-        full-sized image. Use the browser's back button to return to this
-        check-in listing page from the full-sized image.</p>
-
-        <p> If latitude and longitude were included, I've linked to a map to
-        show where the picture was taken from. The map centres on the provided
-        location - so you may have to look for the bridge close by.</p>
-
-        <p>All other simple check-ins have been recorded, so if you do not see
-        your check-in sentence - rest assured: I have it and it has been added
-        to the roster list for week 168.</p>
-
-        <p> Your exercise requirements this week were to:</p>
-        <div class="exercise-requirements">
-            <ul>
-                <li> Find a bridge which you can SAFELY access or view on foot.</li>
-                <li> Conduct a layperson's inspection of the bridge and document it on an ICS-213</li>
-                <li> Photograph the bridge, or a detail of the bridge.</li>
-                <li> Bundle all this up and send it in a message to CLACKAMAS-WEEKLYNET</li>
-            </ul>
+    <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">LC</div>
+        <div class="brand-copy">
+            <p class="eyebrow">Liberty County Emergency Management</p>
+            <h1>Winter Storm Damage Assessment</h1>
         </div>
-
-
-        <h2>Individual AUXCs' bridge images and observations</h2>
-
-        <p>Note that if an AUXC checked in through multiple RMSs, then each check-in
-            sentence is provided at the top of their information.</p>
-        <div id="jump-to-AUXC-block">
-            <p id="AUXC-jump-paragraph">Jump to a specific AUXC's check-in material:</p>
-
-            <select id=AUXC-select-list onchange="jumpToAUXC()">
-                <option value="">Select an AUXC</option>
-                <!-- <option value="AUXC_AI7XM">AI7XM</option> -->
-                <option value="AUXC_K7QQB">K7QQB</option>
-                <option value="AUXC_KC7TAK">KC7TAK</option>
-                <option value="AUXC_KD7DNM">KD7DNM</option>
-                <!-- <option value="AUXC_KD7ISA">KD7ISA</option> -->
-                <option value="AUXC_KD7PFH">KD7PFH</option> 
-                <!-- <option value="AUXC_KE7WNB">KE7WNB</option> -->
-                <option value="AUXC_KF7KXX">KF7KXX</option>
-                <option value="AUXC_KG7WKK">KG7WKK</option>
-                <!-- <option value="AUXC_KI7BDP">KI7BDP</option> -->
-                <option value="AUXC_KI7DGC">KI7DGC</option>
-                <option value="AUXC_KI7FCG">KI7FCG</option>
-                <!-- <option value="AUXC_KI7LAG">KI7LAG</option>
-                <option value="AUXC_KI7MDE">KI7MDE</option>
-                <option value="AUXC_KI7O">KI7O</option> -->
-                <option value="AUXC_KI7QIB">KI7QIB</option>
-                <option value="AUXC_KJ7JCR">KJ7JCR</option>
-                <option value="AUXC_KK6OTP">KK6OTP</option>
-                <option value="AUXC_KK7AOY">KK7AOY</option>
-                <option value="AUXC_KK7MLS">KK7MLS</option>
-                <option value="AUXC_KK7ZTC">KK7ZTC</option>
-                <option value="AUXC_N1ACW">N1ACW</option>
-                <option value="AUXC_W6RKT">W6RKT</option>
-                <option value="AUXC_W7CRI">W7CRI</option>
-                <option value="AUXC_W7PDQ">W7PDQ</option>
-                <!-- <option value="AUXC_W7TEE">W7TEE</option> -->
-                <option value="AUXC_WA6ZLV">WA6ZLV</option>
-                <option value="AUXC_WW7OR">WW7OR</option>
-            </select>
+        <div class="exercise-banner" role="note" aria-label="Exercise status: simulated incident">
+            <span class="exercise-dot" aria-hidden="true"></span>
+            <strong>EXERCISE</strong>
+            <span>SIMULATED INCIDENT</span>
         </div>
+    </header>
 
-        <!-- AUXC information template
-        <div class="auxc-checkin" id="AUXC_CALLSIGN">
-            <p class="checkin-sentence">
-                Check-in sentence goes here
-            </p>
-            <a href="./images/CALLSIGN.jpg">
-                <img class="utility_thumbnail_right" src="./images/CALLSIGN_thumb.jpg" style="height: 300px; width: px">
-            </a>
+    <main id="main-content">
+        <section class="overview" aria-labelledby="overview-title">
+            <div>
+                <p class="section-eyebrow">Week 5 · Winter storm response exercise</p>
+                <h2 id="overview-title">Damage assessment reports</h2>
+                <p class="overview-description">
+                    Fictional reports submitted during a simulated amateur-radio exercise.
+                    This gallery is not a live incident service.
+                </p>
+            </div>
+            <div class="summary-card" role="group" aria-label="Eligible damage reports">
+                <p>Eligible reports</p>
+                <strong id="report-count">0</strong>
+            </div>
+        </section>
 
-            <p><em>Original image size: H x W pixels, dpi, 0.0 kbytes</em></p>
+        <div class="browser-layout">
+            <aside class="gallery-panel" aria-labelledby="gallery-heading">
+                <div class="panel-heading">
+                    <h2 id="gallery-heading">Report gallery</h2>
+                    <p id="results-count" aria-live="polite">Loading reports</p>
+                </div>
+
+                <div class="search-form">
+                    <label for="call-sign-search">Search by callsign</label>
+                    <div class="search-row">
+                        <input
+                            id="call-sign-search"
+                            type="search"
+                            inputmode="search"
+                            autocomplete="off"
+                            aria-controls="gallery-list"
+                            placeholder="Enter a callsign">
+                        <button id="clear-search" class="clear-search" type="button" hidden>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <p id="load-status" class="load-status" role="status" aria-live="polite"></p>
+                <div id="gallery-list" class="gallery-list" aria-label="Damage assessment reports"></div>
+                <p id="no-results" class="no-results" hidden></p>
+            </aside>
+
+            <section id="report-detail" class="detail-panel" aria-label="Selected damage assessment report">
+                <div id="detail-empty" class="detail-empty">
+                    <h2>Report details</h2>
+                    <p>Select a callsign to view its simulated report.</p>
+                </div>
+
+                <article id="detail-content" hidden>
+                    <div class="detail-exercise-label" aria-label="Exercise: simulated incident report">
+                        <span>EXERCISE</span>
+                        <span>SIMULATED INCIDENT REPORT</span>
+                    </div>
+                    <p id="detail-announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+                    <div class="detail-heading">
+                        <h2 id="detail-callsign"></h2>
+                    </div>
+
+                    <div id="detail-photo" class="detail-photo-frame"></div>
+
+                    <section class="report-section" aria-labelledby="description-heading">
+                        <h3 id="description-heading">Damage description</h3>
+                        <p id="detail-description" class="report-description"></p>
+                    </section>
+
+                    <section class="report-section" aria-labelledby="location-heading">
+                        <h3 id="location-heading">Location reference</h3>
+                        <dl class="mgrs-grid">
+                            <div>
+                                <dt>Submitted MGRS</dt>
+                                <dd id="detail-mgrs" class="mgrs-original"></dd>
+                            </div>
+                            <div>
+                                <dt>Validation</dt>
+                                <dd><span id="detail-mgrs-status" class="status-pill"></span></dd>
+                            </div>
+                        </dl>
+                        <dl id="coordinates" class="coordinate-grid" hidden>
+                            <div>
+                                <dt>Latitude</dt>
+                                <dd id="latitude"></dd>
+                            </div>
+                            <div>
+                                <dt>Longitude</dt>
+                                <dd id="longitude"></dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section id="check-in-section" class="report-section" aria-labelledby="check-in-heading" hidden>
+                        <h3 id="check-in-heading">Check-in sentences</h3>
+                        <ol id="check-in-list" class="check-in-list"></ol>
+                    </section>
+                </article>
+            </section>
         </div>
-        -->
-        
-        <div class="auxc-checkin" id="AUXC_K7QQB">
-            <p class="checkin-sentence">
-                168, K7QQB, VARA FM, W7OWO-10, 145.030, AURORA, CLACKAMAS, OREGON
-            </p>
-            <p class="checkin-sentence">
-                168, K7QQB, PACKET, W7OWO-10, 145.030, AURORA, CLACKAMAS, OREGON
-            </p>
-            <p class="checkin-sentence">
-                168, K7QQB, PACKET, W7YAM-12, 145.090, AURORA, CLACKAMAS, OREGON
-            </p>
-            <a href="./images/K7QQB.jpg">
-                <img class="utility_thumbnail_right" src="./images/K7QQB_thumb.jpg" style="height: 400px; width: 300px">
-            </a>
-            <p>Bridge over I-5 at Miley Road is the last overpass of I-5 before
-            the Boone Bridge over the Willamette River.</p>
+    </main>
 
-            <a href="https://osm.org/go/WICeSE6n--?layers=P&m="
-            target="_blank"><strong>Location 45.2874 N, -122.7709
-            West</strong></a> 
-            <p class="under-review">Can't have negative longitude and the W
-            specifier together. Our chosen form is to stay numerical and use
-            minus sign for westings (dd.dddd, -ddd.dddd).</p>
-
-            <p>No cracks vertical or horizontal, no potholes, no missing
-            concrete, guardrails intact. Noticed several brushes with vehicles
-            onto the guardrail and one guardrail stanchion is cracking (see
-            picture taken toward the south). No obvious movement as traffic
-            crossed the bridge.</p>
-        
-            <p><em>Original image size: 512 x 384 pixels, 96 dpi, 56.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KC7TAK">
-            <p class="checkin-sentence">
-                168, KC7TAK, VARA FM, KD7ZDO-11, 145.770, Clarkes, Clackamas, Oregon
-            </p>
-            <a href="./images/KC7TAK.jpg">
-                <img class="utility_thumbnail_right" 
-                       src="./images/KC7TAK_thumb.jpg" 
-                     style="height: 225px; width: 300px">
-            </a>
-
-            <a href="https://osm.org/go/WIDgrpbun--?layers=P&m=" target="_blank"><strong>Lat:45.3582,-122.6095</strong></a>
-            
-            <p>Willamette River Bridge - Image is looking to the NW. This bridge
-            was completed in 1922 and shows signs of aging. There are small
-            cracks in the concrete railings but the road surface is in good
-            shape.</p>
-        
-            <p><em>Original image size: 601 x 801 pixels, 96 dpi, 60.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KD7DNM">
-            <p class="checkin-sentence">
-                168, KD7DNM, VARA FM, N1ACW-10, 145.530, Lake Oswego, Clackamas, OR
-            </p>
-
-            <a href="./images/KD7DNM.jpg">
-                <img class="utility_thumbnail_right" src="./images/KD7DNM_thumb.jpg" style="height: 200px; width: 300px">
-            </a>
-
-            <p>Attached photo of a bridge over a Lake Oswego canal on South
-            Shore Blvd. Closest cross street is West Bay Rd.</p>
-            
-            <a href="https://osm.org/go/WIDLj6he--?layers=P&m=" target="_blank"><strong>Coordiantes:45.4039, -122.7179</strong></a>
-
-            <p>Reinforced concreate bridge. Bridge is generally in good
-            condition. Some concrete spalling noticeable on beams. Railings in
-            looks to be in good condition. Roadway appears to be in good
-            condition.</p>
-
-            <p>Access limited to look underneath due to private property. Boat
-            access is probably required to see condition from underneath.</p>
-        
-            <p><em>Original image size: 296 x 445 pixels, 96 dpi, 44.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KD7PFH">
-            <p class="checkin-sentence">
-                168, KD7PFH, Telnet, N/A, 0.000, Lake Oswego, Clackamas, OR
-            </p>
-            <a href="./images/KD7PFH.jpg">
-                <img class="utility_thumbnail_right" src="./images/KD7PFH_thumb.jpg" style="height: 225px; width: 300px">
-            </a>
-
-            <p>Childs Road Bridge at the intersection of Bryant Woods and Canal
-            Woods Nature areas. East facing photo of a concrete bridge over the
-            Tualatin River headgate access.</p>
-
-            <p>Water level currently 20 feet below road grade. Despite numerous
-            inspections from numerous Winlink assignments, this bridge refuses
-            to show signs of wear and tear or misalignment. Go figure!</p>
-            
-            <p class="under-review">The Lake Oswego environs has many bridges to choose from!</p>
-
-            <a href="https://osm.org/go/WIDK2bMXq--?layers=PN&m="
-            target="_blank"><strong>Lat 45.3882, Long -122.7231</strong></a>
-        
-            <p><em>Original image size: 474 x 632 pixels, 96 dpi, 80.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KF7KXX">
-            <p class="checkin-sentence">
-                168, KF7KXX, VARA FM, W7BVT-10, 145.020, Lake Oswego, Clackamas, Oregon
-            </p>
-            <a href="./images/KF7KXX.jpg">
-                <img class="utility_thumbnail_right" src="./images/KF7KXX_thumb.jpg" style="height: 225px; width: 300px">
-            </a>
-            <p>Attached is a photo of the Stafford Road Shipley Bridge, facing
-            West-North-West from the Shipley Bridge boat launch. It can be
-            accessed by turning east off Stafford Road onto Shadow Wood Drive
-            approximately 200 yards.
-            
-            <p>The photo is taken approximately 200 yards from the bridge.</p>
-
-            Coordinates: <a href="https://osm.org/go/WIDK6fPg--?Layers=P&m=" target="_blank"><strong>45.3791, -122.6969</strong></a>
-            
-            <p>The bridge appears sound (i.e., without cracks, missing concrete,
-            excessive rust, or vertical/horizontal distortion of the roadway.
-            The guardrails are intact, and there are no apparent potholes).</p>
-        
-            <p><em>Original image size: 353 x 471 pixels, 96 dpi, 87.6 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KG7WKK">
-            <p class="checkin-sentence">
-                168, KG7WKK, N1ACW-10, 145.530, Lake Oswego, Clackamas, Oregon
-            </p>
-            <a href="./images/KG7WKK.jpg">
-                <img class="utility_thumbnail_right" src="./images/KG7WKK_thumb.jpg" style="height: 400px; width: 300px">
-            </a>
-
-            <p>Pedestrian Bridge over small stream behind the Chase Bank and
-            Orthopedic Injury Clinic in Lake Grove</p>
-
-            <p>Coordinates are: <a
-            href="https://osm.org/go/WIC7QRX0i--?layers=P&m="
-            target="_blank"><strong>45.2458 N 122.4307 W</strong></a></p>
-            <p class="under-review">(These coordinates are under review since
-            they are a significant distance from the bridge site.)</p> 
-
-            <p>I was standing about 10 feet away from the proximal end of
-            bridge, facing south.</p>
-
-            <p>There are no safety concerns for the bridge.</p>
-
-            <p><em>Original image size: 513 x 385 pixels, 96 dpi, 60.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KI7DGC">
-            <p class="checkin-sentence">
-                168, KI7DGC, VARA FM, W7OWO-10, 145.030, Lake Oswego, Clackamas, Oregon</p>
-
-            <a href="./images/KI7DGC.jpg">
-                <img class="utility_thumbnail_right" src="./images/KI7DGC_thumb.jpg" style="height: 216px; width: 300px">
-            </a>
-            <p>Name: I-5 Bridge spanning Tualatin River</p>
-            
-            <p>Location: I-5, approximately 500 feet North of Exit 289. </p>
-            
-            <a href="https://osm.org/go/WIDKcatT--?Layers=P&m=" target="_blank"><strong>Lat/Long:
-            45.3876, -122.7507</strong></a>
-            
-            <p>Condition: No visual defects in roadbed (cracks, potholes), or in
-            concrete guard rails.</p>
-            
-            <p>Photo taken from public walking path directly under the bridge,
-            on the south side of the river, facing roughly North.</p>
-            
-            <p>Interesting feature: Bridge support appears to have been
-            fortified with bolts and plates, perhaps to withstand
-            earthquake.</p>
-        
-            <p><em>Original image size: 418 x 580 pixels, 96 dpi, 87.8 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KI7FCG">
-            <p class="checkin-sentence">
-                168, KI7FCG, VARA FM, K7YVO-10, 144.930, BORING, CLACKAMAS, OR
-            </p>
-
-            <a href="./images/KI7FCG.jpg">
-                <img class="utility_thumbnail_right" src="./images/KI7FCG_thumb.jpg" style="height: 169px; width: 300px">
-            </a>
-            <p>Bridge location is <a
-            href="https://osm.org/go/WIJGAVPfa--?layers=P&m=" target="_blank"><strong>45.4446,
-            -122.2546</strong></a> on Lusted Rd. No name or number found.</p>
-            
-            <p>Bridge is in great condition, decking is grooved and no cracks or
-            holes. Alignment is also good with no rust visible either. Photo is
-            taken from the SE end facing NW.</p>
-
-            <p><em>Original image size: 356 x 633 pixels, 96 dpi, 72.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KI7QIB">
-            <p class="checkin-sentence">
-                168, KI7QIB, VARA FM, KD7ZDO-11, 145.770, PORTLAND, MULTNOMAH, OR
-            </p>
-            <a href="./images/KI7QIB.jpg">
-                <img class="utility_thumbnail_right" 
-                       src="./images/KI7QIB_thumb.jpg" 
-                    style="height: 163px; width: 300px"></a>
-
-            <p>Portland Bridge #51C04, SE Johnson Creek Boulevard over Johnson
-            Creek, <a href="https://osm.org/go/WIDk6CT_g--?layers=P&m="
-            target="_blank"><strong>LAT 45.46192 LON -122.6167</strong></a></p>
-                
-            <p>Bridge in decent shape, although underside is covered with
-            graffiti. No pavement cracks, guardrail damage, or other damage
-            observed.</p>
-                
-            <p>Photo is taken from about 20' WNW of the bridge looking due
-            East.</p>
-        
-            <p><em>Original image size: 225 x 415 pixels, 96 dpi, 49.6 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KJ7JCR">
-            <p class="checkin-sentence">
-                168, KJ7JCR, VARA FM, W7BVT-10, 145.020, Lake Oswego, Clackamas, Oregon
-            </p>
-            
-            <a href="./images/KJ7JCR.jpg">
-                <img class="utility_thumbnail_right"
-                src="./images/KJ7JCR_thumb.jpg" style="height:
-                                111px; width: 300px"></a>
-
-            <p>The photo shows the Childs Road bridge over the Lake Oswego
-            canal. There has been no obvious erosion surrounding the bridge
-            abutments, and transitions between the bridge deck and the roadway
-            are smooth and without any cracks that would indicate relative
-            movement.</p>
-            
-            <p>Inspection of guardrail attachments to the bridge appear
-            solid, with no indications of movement or shifting. The beam
-            carrying utilities on the south side of the bridge is intact and
-            does not show any signs of damage or displacement.</p>
-            
-            <p>Photo was taken about 40 feet from the south side of the bridge
-            facing approximately 15 degrees relative to magnetic north.
-            Coordinates were <a
-            href="https://osm.org/go/WIDK2mn4t--?layers=P&m=" target="_blank"><strong>45.3862,
-            -122.7204</strong></a>.</p>
-
-        
-            <p><em>Original image size: 290 x 787 pixels, 96 dpi, 72.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KK6OTP">
-            <p class="checkin-sentence">
-                168, KK6OTP, VARA FM, W7YAM-10, 144.970, Wilsonville, Clackamas, OR
-            </p>
-
-            <img class="submitted_image_right" src="./images/KK6OTP.png" style="height: 169px; width: 195px">
-
-            <p>Boeckman Creek Bridge</p>
-            <p>Near 7901 Boeckman Road, Wilsonville, OR 97070</p>
-
-            <a href="https://osm.org/go/WICfJ0pV--?Layers=P&m=" target="_blank"><strong>45.3174, -1227547</strong></a>
-            <p class="under-review">Missing decimal point in longitude coordinate.</p>
-
-            <p><em>Original image size: 169 x 195 pixels, dpi, 80.0 kbytes</em></p>
-            <p class="under-review">PNG file: small in pixel dimensions but hefty transmit cost.</p>
-
-        </div>
-        <div class="auxc-checkin" id="AUXC_KK7AOY">
-            <p class="checkin-sentence">
-                168, KK7AOY, VARA FM, KD7ZDO-12, 441.425, Canby, Clackamas, Oregon
-            </p>
-
-            <a href="./images/KK7AOY_1.jpg">
-                <img class="utility_thumbnail_right"
-                       src="./images/KK7AOY_1_thumb.jpg" 
-                     style="height: 300px; width: 225px; display: inline-block;">
-            </a>
-            <a href="./images/KK7AOY_2.jpg">
-                <img class="utility_thumbnail_right" 
-                       src="./images/KK7AOY_2_thumb.jpg"
-                     style="height: 300px; width: 231px; display: inline-block;">
-            </a>
-            <p>Knights Bridge on Knights Bridge Road in Canby.</p> 
-            
-            <p>Location: <a href="https://osm.org/go/WICeoxGsr--?layers=P&m=" target="_blank"><strong>45.2673, -122.7108</strong></a>. </p>
-
-            <p>Photos looking NNE into Canby. Bridge crosses the
-                Molalla River.</p>
-            <p>Built in 1947 and was recently refurbished in 2025.
-                Roadway centerline is straight with no damage to road surfaces.
-                North bound lane side rail is bent but closer inspection shows no
-                sign of an impact or damage, just crooked assembly of rails and
-                weldments.</p>
-            <p><em>Original image (1) size: 1000 x 750 pixels, 72 dpi, 35.0 kbytes</em></p>
-            <p><em>Original image (2) size: 975 x 750 pixels, 72 dpi, 34.2 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KK7MLS">
-            <p class="checkin-sentence">
-                168, KK7MLS, VARA FM, W7BVT-10, 145.020, LAKE OSWEGO, CLACKAMAS, OREGON
-            </p>
-            <a href="./images/KK7MLS.jpg">
-                <img class="utility_thumbnail_right" src="./images/KK7MLS_thumb.jpg" style="height: 309px; width: 300px">
-            </a>
-            <p>Bridge Identification Number: 06575</p>
-            <p>Span Elevation: 168.24 Feet</p>
-            <a href="https://osm.org/go/WIDLv7ff--?Layers=P&m=" target="_blank"><strong>Bridge Coordinates: 45.4161, -122.6961</strong></a>
-            <p>Condition Report:</p>
-            <ul>
-            <li>This is an automobile and limited pedestrian bridge over the
-            Portland and Western Railroad Milwaukie Branch rail road
-            tracks.</li>
-            <li>The bridge was intact, pavement was free from buckling,
-            guardrails straight, and pavement striping straight.</li>
-            <li>There is no sidewalk crossing over the bridge, only a narrow
-            intact concrete curb between the street and guardrails.</li>
-            <li>There was no litter or debris from the underside of the bridge
-            was spotted on the tracks or track bed below, allowing for safe
-            passage for all rail traffic that could be visually seen from
-            midspan of the bridge in both directions.</li>
-            <li>Photo attached is from the SE approach to the bridge facing NW.</li>
-            </ul>
-            <p><em>Original image size: 475 x 461 pixels, 96 dpi, 96.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_KK7ZTC">
-            <p class="checkin-sentence">
-                168, KK7ZTC, VARA FM, W7BVT-10, 145.020, LAKE OSWEGO, CLACKAMAS, OREGON
-            </p>
-            <a href="./images/KK7ZTC.jpg">
-                <img class="utility_thumbnail_right" 
-                       src="./images/KK7ZTC_thumb.jpg" 
-                     style="height: 291px; width: 300px">
-            </a>
-
-            <p>LOWER OSWEGO CREEK BRIDGE</p>
-            <a href="https://osm.org/go/WIDhOTQme--?layers=P&m="
-            target="_blank"><strong>N 45.410314 W 122.660908</strong></a>
-            <p class="under-review">Unusual coordinate specification. Too many decimal places</p>
-
-            <p>This is a wide bicycle/pedestrian bridge located near George
-            Rogers parking lot. Removable stanchions at one end indicate that it
-            can be used by maintenance and emergency vehicles.</p>
-
-            <p> Erected by City of Lake Oswego.</p>
-            
-            <p>Wood railings and asphalt deck. No issues of any sort. Acceptable
-            inspection.</p>
-            <p class="under-review">Not our place to pass judgement.</p>
-        
-            <p><em>Original image size: 322 x 332 pixels, 96 dpi, 60.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_W6RKT">
-            <p class="checkin-sentence">
-                168, W6RKT, VARA FM, K7LSC-10, 144.960, Battle Ground, Clark, WA
-            </p>
-            <a href="./images/W6RKT.jpg">
-                <img class="utility_thumbnail_right" src="./images/W6RKT_thumb.jpg" style="height: 225px; width: 300px">
-            </a>
-            <p>NE Daybreak Road @ Daybreak Park</p>
-            <ul>
-                <li>Bridge passes over East Fork of Lewis River</li>
-                <li>There is a tree hung up on the concrete piling; center span
-                of bridge; will probably wash away with the next high water
-                event</li>
-                <li>Asphalt leading to concrete boat ramp has been damaged due
-                to high and fast moving water</li>
-                <li>No impacts to abutments on either end and traffic flows
-                without problem across bridge</li>
-            </ul>    
-                Picture Location: <a href="https://osm.org/go/WIGmSLVsv--?layers=P&m=" target="_blank"><strong>45.8143, -122.5915</strong></a>
-            </p>
-        
-            <p><em>Original image size: 577 x 769 pixels, 96 dpi, 112.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_W7CRI">
-            <p class="checkin-sentence">
-                168, W7CRI, VARA FM, W7YAM-12, 441.500, WILSONVILLE, CLACKAMAS, OREGON
-            </p>
-            <p class="checkin-sentence">
-                168, W7CRI, VARA FM, N7QQU-10, 441.000, WILSONVILLE, CLACKAMAS, OREGON
-            </p>
-            <p class="checkin-sentence">
-                168, W7CRI, VARA FM, W7BVT-10, 145.020, WILSONVILLE, CLACKAMAS, OREGON
-            </p>
-            <a href="./images/W7CRI.jpg">
-                <img class="utility_thumbnail_right" src="./images/W7CRI_thumb.jpg" style="height: 225px; width: 300px">
-            </a>
-
-            <p>Observed Bridge: SW Barber St Bridge crossing over Coffee Lake
-            Creek (0.7 miles from residence).</p>
-
-            <p>Camera: looking east east north standing on the bridge.</p>
-            <p class="under-review">No such secondary intercardinal point. East north east, perhaps?</p>
-
-            <p>Location:<a href="https://osm.org/go/WICfANNUq--?layers=P&m=" target="_blank"><strong>45.3100, -122.7801</strong></a></p>
-            
-            <p>Status: bridge and walkways appear in very good shape with no
-            potholes, no large cracks, no missing concrete, no excessive rust,
-            no vertical/horizontal distortion of the carriageway.</p>
-
-            <p><em>Original image size: 777 x 1036 pixels, 96 dpi, 100.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_W7PDQ">
-            <p class="checkin-sentence">
-                168, W7PDQ, VARA FM, W7YAM-12, 145.090, Oregon City, Clackamas, Oregon
-            </p>
-            <p class="checkin-sentence">
-            168, W7PDQ, VARA FM, KD7ZDO-11, 145.770, Oregon City, Clackamas, Oregon
-            </p>
-            <a href="./images/W7PDQ.jpg">
-                <img class="submitted_image_right"
-                src="./images/W7PDQ.jpg"
-                style="height: 300px; width:225px">
-            </a>
-            <p>Hazel Grove Park, Oregon City. <a
-            href="https://osm.org/go/WIC1sWNjT--?layers=P&m=" target="_blank"><strong>45.3230,
-            -122.6269</strong></a>. Pedestrian Bridge. Photo looking south from
-            upstream side from 2 feet away.</p>
-
-            <p>Bridge appears to be in good condition, made of wood on concrete
-            footings. This bridge is only 2 feet off the ground so no protection
-            handrails are present, but there is a "felloe guard" (old wagon term
-            "hub of a wagon wheel) used to prevent wheels from going off the
-            edge, although the "felloe guard" (curb) was used to protect the
-            wagons felloe from damage from rubbing the side of the bridge.</p>
-            
-            <p>The Hydro inspector, Bailey, was there at the time and was
-            disappointed that the water had gone down. Although we were promised
-            good weather, the fog had not yet lifted and it was 43 degrees.</p>
-
-            <p><em>Original image size: 320 x 240 pixels, 72 dpi, 40.0 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_WA6ZLV">
-            <p class="checkin-sentence">
-                168, WA6ZLV, VARA FM, N1ACW-10, 145.530, Lake Oswego, Clackamas, Oregon
-            </p>
-            <a href="./images/WA6ZLV.jpg">
-                <img class="utility_thumbnail_right" src="./images/WA6ZLV_thumb.jpg" style="height: 400px; width: 300px">
-            </a>
-            <p>Description: Lower Oswego Creek (Pedestrian) Bridge (in George
-            Rogers Park)</p>
-            
-            <p>Camera direction: looking southwest directly in front of the
-            bridge's north entrance.</p>
-            
-            <a href="https://osm.org/go/WIDhOTHB--?Layers=P&m=" target="_blank"><strong>Location:
-            45.4102, -122.6608</strong></a>
-            
-            <p>The bridge appears solid with no anomalies visually noted. It was
-            constructed in 2005 and has a concrete walking surface with approx.
-            four feet high safety railings made of pressure treated wood boards.
-            The single span bridge is supported by approx. five feet of timber
-            beams underneath the walking surface anchored by large bolts at both
-            ends into reinforced concrete abutments.</p>
-            
-            <p>Unplanned foliage growth: ferns are growing outside the walking
-            surface on both side of the bridge.</p>
-        
-            <p><em>Original image size: 480 x 360 pixels, 96 dpi, 67.8 kbytes</em></p>
-        </div>
-
-        <div class="auxc-checkin" id="AUXC_WW7OR">
-            <p class="checkin-sentence">
-                168, WW7OR, Vara FM, N1ACW-10, 145.530, Lake Oswego, Clackamas, Oregon
-            </p>
-            <a href="./images/WW7OR.jpg">
-                <img class="utility_thumbnail_right" src="./images/WW7OR_thumb.jpg" style="height: 400px; width: 300px">
-            </a>
-            
-            <p>Childs Road bridge over the Lake Oswego canal from the Tualatin River</p>
-            
-            <p><a href="https://osm.org/go/WIDK2E~C--?Layers=P&m=" target="_blank"><strong>45.3865N
-            -122.7217W</strong></a> elevation 120 feet</p>
-            <p class="under-review">Watch the +/- coordinates mixing with cardinal suffixes. One or the other.</p>
-
-            <p>Photo taken facing East 82° Approximately 20 feet from bridge end
-            Clear and sunny, but crisp and cold</p>
-            
-            <p>Bridge is in very good condition but in need of cosmetic cleaning
-            (pressure washing).</p>
-            
-            <p>Debris under the bridge in the water. Water level is low and not
-            flowing.</p>
-        
-            <p><em>Original image size: 488 x 366 pixels, 96 dpi, 80.0 kbytes</em></p>
-        </div>
-        <div class="auxc-checkin" id="AUXC_N1ACW">
-            <p class="checkin-sentence">
-                168, N1ACW/M, TELNET, STARLINK, 0.000, Sellwood, Multnomah, Oregon
-            </p>
-            <!--
-            <p class="checkin-sentence">
-                151, N1ACW/M, VARA FM, KC7DMF, 144.940, Deschutes NF, Deschutes, Oregon
-            </p>
-            <p class="checkin-sentence">
-                151, N1ACW/M, Packet, W7HWY-10, 145.030, Deschutes NF, Deschutes, Oregon
-            </p>
-        -->
-           <!-- <div id="n1acw_container"> -->
-            <a href="./images/N1ACW_1.jpg">
-                <img class="utility_thumbnail_right"
-                       src="./images/N1ACW_1_thumb.jpg"
-                     style="height:342px; width:300px"></a>
-
-
-            <p> Sellwood Bridge crosses the Willamette River between Highway 43
-            and Sellwood. Sellwood Bridge meets Tacoma Avenue at 5th Ave SE.</p>
-
-            <p> The photo to the right was taken facing west from the footpath
-            directly under the bridge on the east bank of the Willamette river
-            at: <a href="https://osm.org/go/WIDkY6C95--?layers=PN&m=" target="_blank"><strong>45.4643,
-            -122.6634</strong></a>.</p>
-            
-            <p> The photo to the left was taken from the east bank footpath
-            approximately 100m upstream of the bridge. The camera was facing
-            northwest. Observation location at: <strong>45.4641,
-            -122.6631</strong></a>.</p>
-    
-            <p>The images were captured on Thursday 2026-01-15 between  1151 and
-            1158.</p>
-
-            <p>The bridge decking is not distorted and there is no visible
-            cracking in any of the above-water concrete components.</p>
-            
-            <p>The steelwork is not buckled and the visible joints look intact
-            with no cracking nor distortion. The pylons are showing no damage
-            and the concrete is intact.</p>
-            
-            <p>The guardrails and lampposts are all in good, serviceable
-            condition and the roadway is sufficiently marked to divide traffic
-            as expected.</p>
-
-            <a href="./images/N1ACW_2.jpg">
-                <img class="utility_thumbnail_left" src="./images/N1ACW_2_thumb.jpg"
-                    style="height:186px; width:300px"></a>
-            <p> The interface between the bridge deck and the access roads are
-            in alignment and show no signs of damage. All expansion joints look
-            normal.</p>
-
-            <p> The bridge anchors show no signs of wear and all the nuts and
-            bolts appear to be tightened down.</p>
-            
-            <p>The photograph shows the underside of the deck. The steelwork
-            appears to be rusty - but intentionally so. There are no missing
-            rivets nor bolts. There are small, filled holes in the bottom of the
-            concrete decking.</p>
-            <!-- </div> -->
-            <!-- The following line stops the floated images from overflowing -->
-            <div style="clear: both;"></div>
-            <p><em>Original image (1) size: 968 x 1068 pixels, 96 dpi, 108 kbytes</em></p>
-            <p><em>Original image (2) size: 756 x 468 pixels, 96 dpi, 118 kbytes</em></p>
-        </div>
-    </body>
+    <footer class="site-footer">
+        <strong>EXERCISE / SIMULATED INCIDENT</strong>
+        <p>All reports and locations are fictional. This page is for training only.</p>
+    </footer>
+</body>
 </html>
