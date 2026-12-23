@@ -23,8 +23,17 @@ identified as simulated.
    select the corresponding approved source-photo folder. Name images with
    their callsign, such as `N0TEST.jpg`. Supported source formats are `.jpg`,
    `.jpeg`, and `.png`; duplicate matches are an error.
-5. Never edit or overwrite source photos. The processor creates new sanitized
-   JPEG derivatives.
+5. Never edit or overwrite source photos. The processor creates a
+   metadata-stripped display copy without recompressing its image pixels, plus
+   a sanitized JPEG thumbnail. The display copy retains only the orientation
+   value needed to render it correctly. Review photos for sensitive visible
+   content before publication; the generated description includes the
+   submitted file's size and pixel dimensions when a photo is present. Every
+   published description ends with `logged at yyyy-MM-dd HH:mm`. The builder
+   preserves this timestamp for callsigns already in the current site data
+   (`assets\data.js`) and assigns the current local build time to newly added
+   callsigns. Install each approved build before starting the next one so the
+   next build can read and preserve those published timestamps.
 
 ## 2. Build the publishing bundle
 
@@ -64,12 +73,14 @@ publish-staging\
       data.js
       site.css
     images\
-      <generated sanitized JPEGs>
+      <metadata-stripped display copies and generated sanitized JPEG thumbnails>
 ```
 
 Only `site\` is intended for publication. The report stays outside that
-folder for local review. The workbook, source photos, and facility assignments
-are not copied into the site bundle.
+folder for local review. The workbook, source-photo folder, and facility
+assignments are not copied into the site bundle. Referenced display copies
+are generated from source photos with metadata removed, alongside their
+generated thumbnails.
 
 ## 3. Review the processing report
 
@@ -79,7 +90,9 @@ with `RESULT: PASS`. Review warnings as well:
 - Confirm eligible and excluded counts match the workbook.
 - Confirm missing photos or descriptions will show the expected placeholders.
 - Check invalid or missing MGRS values and their local diagnostics.
-- Confirm the processed-photo and derivative counts are expected.
+- Confirm the processed-photo and thumbnail counts are expected. Inspect
+  photos for sensitive visible content; metadata is removed from published
+  display copies.
 - Confirm multiline descriptions and check-in counts look right.
 - Review all content for privacy and confirm the exercise banner/labels are
   appropriate before publishing.

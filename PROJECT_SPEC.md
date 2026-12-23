@@ -55,13 +55,14 @@ One gallery entry per callsign. Later updates replace or complete that entry, no
 
 ## 5. Image processing
 - Never modify or overwrite source photographs.
-- Generate web-friendly JPEG display images and JPEG thumbnails, with filenames derived from callsigns.
-- Proposed **maximum bounding boxes**: thumbnail **320 x 240 px**; enlarged display image **1600 x 1200 px**. These are maximums, not forced dimensions.
-- Maintain aspect ratio; do not crop, stretch, or upscale smaller images.
-- Correct orientation based on source metadata before resizing.
-- Strip EXIF and other unnecessary metadata, especially embedded GPS/location information, from published derivatives; validate the outputs.
+- Publish a metadata-stripped display copy that retains the submitted image pixels without recompression, and generate a JPEG thumbnail with a filename derived from the callsign.
+- Thumbnail maximum bounding box: **320 x 240 px**. Maintain aspect ratio; do not crop, stretch, or upscale smaller images.
+- Correct thumbnail orientation based on source metadata before resizing.
+- Strip EXIF and other unnecessary metadata, especially embedded GPS/location information, from display copies and thumbnails; retain only the orientation value needed to display the original correctly. Preserve JPEG ICC profiles and PNG color/transparency/animation chunks.
+- Append original file size in KB and original pixel dimensions to the description as its final line when a photo is present.
+- End every published description with a `logged at yyyy-MM-dd HH:mm` timestamp. Preserve the timestamp for callsigns already in the current site data; assign the local build time to new callsigns.
 - Support portrait and landscape images; detect and report unreadable/unsupported files.
-- Do not publish originals unless explicitly approved. Published `images/` contains only sanitized derivatives.
+- Source photos are never modified. Published display copies have recognized metadata removed but retain the encoded image pixels; only the non-sensitive orientation value is retained when needed for display. Review the images themselves for sensitive visible content before publication. Published `images/` also contains sanitized thumbnails.
 - Missing images use a visible placeholder; a description-only entry remains eligible.
 
 ## 6. MGRS handling
