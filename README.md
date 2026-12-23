@@ -15,6 +15,9 @@ repository. Review its local processing report and preview the generated site,
 then use the separate installer to copy the approved site files here. Neither
 script commits or publishes.
 
+The builder reuses the `publish-staging` folder and clears its contents at the
+start of each run. Keep anything needed from an earlier build elsewhere.
+
 Pre-existing files in `images/` were left untouched and are not referenced by
 the new page. Review them deliberately before any future publication.
 

@@ -15,7 +15,9 @@ identified as simulated.
 3. Keep the worksheet structure: `Field` in cell A1, callsigns in the other
    column headings, then rows `MGRS`, `Description`, `CheckIn01`, and
    consecutive check-in rows. Preserve multiline descriptions. A blank
-   check-in ends that callsign's check-in list.
+   check-in ends that callsign's check-in list. For zero reports, keep the
+   `Field` header and schema rows but leave the callsign columns empty; do not
+   add a placeholder callsign.
 4. Keep source photos outside the website repository. For practice, use
    `week-217-test-fixtures\source-images`; for an approved real-data build,
    select the corresponding approved source-photo folder. Name images with
@@ -33,26 +35,27 @@ workbook and fixture photos.
 ```powershell
 $workspace = 'C:\Users\shell\OneDrive\03_Hobbies\Ham_Radio\CARES\W213-218 Cycle\Week217Album'
 $builder = Join-Path $workspace 'Build-LibertyCountySite.ps1'
-$build = Join-Path $workspace ('website-build-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+$build = Join-Path $workspace 'publish-staging'
 
 & $builder `
     -WorkbookPath (Join-Path $workspace 'Liberty_County_Simulated_Test_Workbook.xlsx') `
-    -SourceImageDirectory (Join-Path $workspace 'week-217-test-fixtures\source-images') `
-    -OutputDirectory $build
+    -SourceImageDirectory (Join-Path $workspace 'week-217-test-fixtures\source-images')
 if (-not $?) {
     throw "Build failed. Review the local processing report in $build, if present."
 }
 ```
 
-The builder opens the workbook read-only with macros disabled, exports only
-`Damage Reports` to a temporary CSV, runs the Stage 3/4 validation and media
-processing, then removes the temporary CSV and working files. It does not
-commit or publish anything.
+`Build-LibertyCountySite.ps1` defaults to the fixed `publish-staging` folder.
+At the start of each run, it clears that folder's contents, so keep anything
+you need from a previous build somewhere else. The builder opens the workbook
+read-only with macros disabled, exports only `Damage Reports` to a temporary
+CSV, runs the Stage 3/4 validation and media processing, then removes the
+temporary CSV and working files. It does not commit or publish anything.
 
 The output folder contains:
 
 ```text
-website-build-<id>\
+publish-staging\
   processing-report.txt
   site\
     index.html
@@ -82,8 +85,7 @@ with `RESULT: PASS`. Review warnings as well:
   appropriate before publishing.
 
 If the result is blocked or anything is unexpected, correct the inputs and
-build to a new output folder. Do not copy a blocked or incomplete site into the
-repository.
+rerun the builder. Do not copy a blocked or incomplete site into the repository.
 
 ## 4. Preview the built site
 
@@ -112,14 +114,9 @@ or source photos, and it never commits or pushes.
 ```powershell
 $workspace = 'C:\Users\shell\OneDrive\03_Hobbies\Ham_Radio\CARES\W213-218 Cycle\Week217Album'
 $installer = Join-Path $workspace 'Install-LibertyCountySite.ps1'
-$buildFolder = Get-ChildItem -LiteralPath $workspace -Directory -Filter 'publish-staging-*' |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -First 1
-if (-not $buildFolder) { throw 'No publish-staging folder found.' }
-$build = $buildFolder.FullName
-$repository = Join-Path $workspace 'week-217'
 
-& $installer -BuildDirectory $build -RepositoryDirectory $repository -WhatIf
+# Defaults to the publish-staging build and week-217 repository:
+& $installer -WhatIf
 ```
 
 Review the dry-run result, then run the same command without `-WhatIf` to
