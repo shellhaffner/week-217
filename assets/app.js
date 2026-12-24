@@ -25,8 +25,8 @@
     const checkInSection = document.getElementById('check-in-section');
     const checkInList = document.getElementById('check-in-list');
 
-    const imageNamePattern = /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\.(?:jpe?g|png)$/i;
-    const callsignPattern = /^[A-Za-z0-9]+(?:\/[A-Za-z0-9]+)*$/;
+    const imageNamePattern = /^[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*\.(?:jpe?g|png)$/i;
+    const callsignPattern = /^[A-Za-z0-9]+(?:[/-][A-Za-z0-9]+)*$/;
     let activeReport = null;
     let reports = [];
 
